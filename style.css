@@ -37,7 +37,7 @@ svg { display: block; }
 .scroll::-webkit-scrollbar, .laps::-webkit-scrollbar, .wheel::-webkit-scrollbar, .pager::-webkit-scrollbar { display: none; }
 
 /* ---------- Заголовки ---------- */
-.head { display: flex; justify-content: flex-end; gap: calc(12 * var(--u)); padding-top: var(--top); height: calc(var(--top) + 44 * var(--u)); }
+.head { display: flex; justify-content: flex-end; gap: calc(12 * var(--u)); padding-top: calc(var(--top) + 16 * var(--u)); height: calc(var(--top) + 60 * var(--u)); }
 .glass {
   height: calc(44 * var(--u));
   border-radius: calc(22 * var(--u));
