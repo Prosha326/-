@@ -14,81 +14,105 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="app">
 
-<main>
   <!-- Мировые часы -->
-  <section class="screen" id="world">
+  <section class="screen scroll" id="world">
+    <div class="head"><button class="glass edit">Изменить</button><button class="glass plus" aria-label="Добавить"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button></div>
     <h1>Мировые часы</h1>
-    <ul class="rows" id="cities"></ul>
+    <ul id="cities"></ul>
   </section>
 
   <!-- Будильники -->
-  <section class="screen" id="alarms">
+  <section class="screen scroll" id="alarms">
+    <div class="head"><button class="glass edit">Изменить</button><button class="glass plus" aria-label="Добавить"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button></div>
     <h1>Будильники</h1>
-    <ul class="rows">
-      <li><div><div class="big">07:00</div><div class="sub">Будильник</div></div><input type="checkbox" class="switch" aria-label="07:00"></li>
-      <li><div><div class="big">07:30</div><div class="sub">Будильник, по будням</div></div><input type="checkbox" class="switch" aria-label="07:30"></li>
-      <li><div><div class="big">09:00</div><div class="sub">Будильник, выходные</div></div><input type="checkbox" class="switch" aria-label="09:00"></li>
-    </ul>
+    <div class="sleep-title">
+      <svg viewBox="0 0 24 18"><path d="M1 1h2v9h1V6q0-2 2-2h12q2 0 2 2v4h1q2 0 2 2v5h-2v-2H3v2H1z"/><path class="cut" d="M6 7h5v3H6zM13 7h5v3h-5z"/></svg>
+      Сон | Пробуждение
+    </div>
+    <div class="sleep">
+      <div class="none">Нет<br>будильника</div>
+      <button class="pill">ИЗМЕНИТЬ</button>
+      <div class="sub">Завтра утром</div>
+    </div>
+    <h2>Другие</h2>
+    <ul id="alarmList"></ul>
   </section>
 
   <!-- Секундомер -->
   <section class="screen active" id="stopwatch">
-    <div class="time" id="time">00:00,00</div>
-    <div class="buttons">
-      <button class="round gray" id="lapBtn" disabled><span>Круг</span></button>
-      <button class="round green" id="startBtn"><span>Старт</span></button>
+    <div class="pager" id="pager">
+      <div class="page"><div class="time" id="time">00:00,00</div></div>
+      <div class="page"><svg id="face" viewBox="0 59 393 340"></svg></div>
     </div>
+    <button class="round gray left" id="lapBtn" disabled><span>Круг</span></button>
+    <div class="dots" id="dots"><i class="on"></i><i></i></div>
+    <button class="round green right" id="startBtn"><span>Старт</span></button>
     <ul class="laps" id="laps"></ul>
   </section>
 
-  <!-- Таймер -->
-  <section class="screen" id="timer">
-    <div class="wheels" id="wheels">
-      <label><select id="th"></select> ч</label>
-      <label><select id="tm"></select> мин</label>
-      <label><select id="ts"></select> с</label>
+  <!-- Таймеры -->
+  <section class="screen scroll" id="timer">
+    <div class="head"><button class="glass edit">Изменить</button></div>
+    <h1>Таймеры</h1>
+    <div class="timer-top">
+      <div class="wheels" id="wheels">
+        <div class="band"></div>
+        <div class="wheel" id="th"></div>
+        <div class="wheel" id="tm"></div>
+        <div class="wheel" id="ts"></div>
+        <span class="unit" style="--x: 133">ч</span>
+        <span class="unit" style="--x: 298">мин</span>
+        <span class="unit" style="--x: 469">с</span>
+      </div>
+      <div class="countdown" id="timerTime" hidden>00:00</div>
     </div>
-    <div class="time" id="timerTime" hidden>00:00</div>
-    <div class="buttons">
-      <button class="round gray" id="timerCancel" disabled><span>Отменить</span></button>
-      <button class="round green" id="timerStart"><span>Старт</span></button>
+    <div class="timer-buttons">
+      <button class="circle cancel" id="timerCancel" aria-label="Отменить" disabled><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button class="circle play" id="timerStart" aria-label="Старт"></button>
     </div>
+    <div class="card">
+      <div><span>Название</span><span class="dim">Таймер</span></div>
+      <div><span>Звук</span><span class="value">Радиус <b>›</b></span></div>
+    </div>
+    <h2>Недавние</h2>
+    <ul id="recent"></ul>
   </section>
-</main>
 
-<nav>
-  <button data-tab="world">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-    Мировые часы
-  </button>
-  <button data-tab="alarms">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M4 6l3-3M20 6l-3-3"/></svg>
-    Будильники
-  </button>
-  <button data-tab="stopwatch" class="active">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 13.5V9M9.5 2.5h5M12 2.5v3M18.5 7l1.5-1.5"/></svg>
-    Секундомер
-  </button>
-  <button data-tab="timer">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.5"/><path d="M12 12L8 8"/></svg>
-    Таймеры
-  </button>
-</nav>
+  <nav id="nav">
+    <i class="thumb" id="thumb"></i>
+    <button data-tab="world" style="--c: 62">
+      <svg viewBox="0 0 28 28"><g class="line"><circle cx="14" cy="14" r="11.5"/><path d="M2.5 14h23M14 2.5v23M4.5 7.5q9.500 5 19 0M4.500 20.500q9.500-5 19 0M14 2.500c-7.500 6-7.500 17 0 23M14 2.500c7.500 6 7.500 17 0 23"/></g></svg>
+      <span>Мировые часы</span>
+    </button>
+    <button data-tab="alarms" style="--c: 150">
+      <svg viewBox="0 0 28 28"><circle class="solid" cx="14" cy="15" r="11"/><g class="line thick"><path d="M3 7.500L7.500 3.500M25 7.500L20.500 3.500M6.500 23.500L4.500 26M21.500 23.500L23.500 26"/></g><path class="cut" d="M14 8.500V15H9"/></svg>
+      <span>Будильники</span>
+    </button>
+    <button data-tab="stopwatch" class="active" style="--c: 232">
+      <svg viewBox="0 0 28 28"><circle class="solid" cx="14" cy="16" r="11.500"/><path class="solid" d="M11.500 1h5v3.500h-5zM21.500 5l2-2 2.500 2.500-2 2z"/><path class="cut" d="M14 8.500V16"/></svg>
+      <span>Секундомер</span>
+    </button>
+    <button data-tab="timer" style="--c: 305">
+      <svg viewBox="0 0 28 28"><g class="line thick"><path d="M14 3a11 11 0 1 1-9.500 5.500"/><path d="M14 14L8.500 8.500"/></g></svg>
+      <span>Таймеры</span>
+    </button>
+  </nav>
 
-<!-- Секретные настройки -->
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-head">
-    <button id="cancelSettings">Отмена</button>
-    <strong>Номер</strong>
-    <button id="saveSettings"><b>Готово</b></button>
+  <!-- Секретные настройки -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-head">
+      <button id="cancelSettings">Отмена</button>
+      <strong>Номер</strong>
+      <button id="saveSettings"><b>Готово</b></button>
+    </div>
+    <input id="phone" type="tel" inputmode="tel" placeholder="+7 900 123-45-67" autocomplete="off">
+    <label class="option">Не показывать первую 7 или 8 <input type="checkbox" class="switch" id="skipFirst"></label>
+    <p class="preview" id="preview"></p>
+    <p class="hint">Каждое нажатие «Стоп» или «Круг» показывает следующие две цифры в сотых долях. Когда цифры кончатся, секундомер работает как обычный. Пустое поле отключает фокус. «Готово» начинает номер сначала.</p>
   </div>
-  <input id="phone" type="tel" inputmode="tel" placeholder="+7 900 123-45-67" autocomplete="off">
-  <label class="option">Не показывать первую 7 или 8 <input type="checkbox" class="switch" id="skipFirst"></label>
-  <p class="preview" id="preview"></p>
-  <p class="hint">Каждое нажатие «Стоп» или «Круг» показывает следующие две цифры в сотых долях. Когда цифры кончатся, секундомер работает как обычный. Пустое поле отключает фокус. «Готово» начинает номер сначала.</p>
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>
