@@ -1,5 +1,5 @@
 // Есть интернет — берём свежие файлы, нет — отдаём сохранённые.
-const CACHE = 'clock-v3';
+const CACHE = 'clock-v5';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

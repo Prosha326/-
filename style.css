@@ -1,12 +1,13 @@
-/* Все размеры сняты с экрана 393×852 pt; --u — это один такой пункт. */
+/* Размеры сняты с экрана 393×852 pt; --u — один такой пункт. Под верхней строкой остаётся 793 pt. */
 :root {
-  --u: min(100vw / 393, 100vh / 852);
+  --u: min(100vw / 393, 100vh / 793);
+  --top: env(safe-area-inset-top, 0px);
   --orange: #ff9230;
   --green: #30d158;
   --gray: #8e8e93;
   --line: #2c2c2e;
 }
-@supports (height: 100dvh) { :root { --u: min(100vw / 393, 100dvh / 852); } }
+@supports (height: 100dvh) { :root { --u: min(100vw / 393, 100dvh / 793); } }
 
 * {
   box-sizing: border-box;
@@ -36,7 +37,7 @@ svg { display: block; }
 .scroll::-webkit-scrollbar, .laps::-webkit-scrollbar, .wheel::-webkit-scrollbar, .pager::-webkit-scrollbar { display: none; }
 
 /* ---------- Заголовки ---------- */
-.head { display: flex; justify-content: flex-end; gap: calc(12 * var(--u)); padding-top: calc(59 * var(--u)); height: calc(103 * var(--u)); }
+.head { display: flex; justify-content: flex-end; gap: calc(12 * var(--u)); padding-top: var(--top); height: calc(var(--top) + 44 * var(--u)); }
 .glass {
   height: calc(44 * var(--u));
   border-radius: calc(22 * var(--u));
@@ -87,7 +88,7 @@ h2 { font-size: calc(20 * var(--u)); font-weight: 600; }
   font-size: calc(15 * var(--u));
   font-weight: 700;
 }
-#alarms h2 { margin-top: calc(59 * var(--u)); height: calc(36 * var(--u)); border-bottom: 1px solid var(--line); line-height: calc(24 * var(--u)); }
+#alarms h2 { margin-top: var(--top); height: calc(36 * var(--u)); border-bottom: 1px solid var(--line); line-height: calc(24 * var(--u)); }
 #alarms h2, #timer h2 { box-sizing: content-box; }
 #alarmList li { display: flex; justify-content: space-between; align-items: center; height: calc(101 * var(--u)); border-bottom: 1px solid var(--line); }
 #alarmList .big { color: var(--gray); }
@@ -122,7 +123,7 @@ h2 { font-size: calc(20 * var(--u)); font-weight: 600; }
 /* ---------- Секундомер ---------- */
 .pager {
   position: absolute;
-  top: calc(59 * var(--u));
+  top: var(--top);
   left: 0;
   width: 100%;
   height: calc(340 * var(--u));
@@ -147,7 +148,7 @@ h2 { font-size: calc(20 * var(--u)); font-weight: 600; }
 
 .round {
   position: absolute;
-  top: calc(393 * var(--u));
+  top: calc(var(--top) + 334 * var(--u));
   width: calc(84 * var(--u));
   height: calc(84 * var(--u));
   border-radius: 50%;
@@ -163,13 +164,13 @@ h2 { font-size: calc(20 * var(--u)); font-weight: 600; }
 .green { --bg: #0a2a12; --fg: #30d158; }
 .red   { --bg: #330e0f; --fg: #ff453a; }
 
-.dots { position: absolute; top: calc(431 * var(--u)); left: 0; right: 0; display: flex; justify-content: center; gap: calc(10 * var(--u)); pointer-events: none; }
+.dots { position: absolute; top: calc(var(--top) + 372 * var(--u)); left: 0; right: 0; display: flex; justify-content: center; gap: calc(10 * var(--u)); pointer-events: none; }
 .dots i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #6c6c70; }
 .dots i.on { background: #fff; }
 
 .laps {
   position: absolute;
-  top: calc(493 * var(--u));
+  top: calc(var(--top) + 434 * var(--u));
   bottom: 0;
   left: calc(15 * var(--u));
   right: calc(15 * var(--u));
