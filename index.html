@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Часы">
+<meta name="theme-color" content="#000000">
+<title>Часы</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+  <!-- Мировые часы -->
+  <section class="screen" id="world">
+    <h1>Мировые часы</h1>
+    <ul class="rows" id="cities"></ul>
+  </section>
+
+  <!-- Будильники -->
+  <section class="screen" id="alarms">
+    <h1>Будильники</h1>
+    <ul class="rows">
+      <li><div><div class="big">07:00</div><div class="sub">Будильник</div></div><input type="checkbox" class="switch" aria-label="07:00"></li>
+      <li><div><div class="big">07:30</div><div class="sub">Будильник, по будням</div></div><input type="checkbox" class="switch" aria-label="07:30"></li>
+      <li><div><div class="big">09:00</div><div class="sub">Будильник, выходные</div></div><input type="checkbox" class="switch" aria-label="09:00"></li>
+    </ul>
+  </section>
+
+  <!-- Секундомер -->
+  <section class="screen active" id="stopwatch">
+    <div class="time" id="time">00:00,00</div>
+    <div class="buttons">
+      <button class="round gray" id="lapBtn" disabled><span>Круг</span></button>
+      <button class="round green" id="startBtn"><span>Старт</span></button>
+    </div>
+    <ul class="laps" id="laps"></ul>
+  </section>
+
+  <!-- Таймер -->
+  <section class="screen" id="timer">
+    <div class="wheels" id="wheels">
+      <label><select id="th"></select> ч</label>
+      <label><select id="tm"></select> мин</label>
+      <label><select id="ts"></select> с</label>
+    </div>
+    <div class="time" id="timerTime" hidden>00:00</div>
+    <div class="buttons">
+      <button class="round gray" id="timerCancel" disabled><span>Отменить</span></button>
+      <button class="round green" id="timerStart"><span>Старт</span></button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="world">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    Мировые часы
+  </button>
+  <button data-tab="alarms">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M4 6l3-3M20 6l-3-3"/></svg>
+    Будильники
+  </button>
+  <button data-tab="stopwatch" class="active">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 13.5V9M9.5 2.5h5M12 2.5v3M18.5 7l1.5-1.5"/></svg>
+    Секундомер
+  </button>
+  <button data-tab="timer">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.5"/><path d="M12 12L8 8"/></svg>
+    Таймеры
+  </button>
+</nav>
+
+<!-- Секретные настройки -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-head">
+    <button id="cancelSettings">Отмена</button>
+    <strong>Номер</strong>
+    <button id="saveSettings"><b>Готово</b></button>
+  </div>
+  <input id="phone" type="tel" inputmode="tel" placeholder="+7 900 123-45-67" autocomplete="off">
+  <label class="option">Не показывать первую 7 или 8 <input type="checkbox" class="switch" id="skipFirst"></label>
+  <p class="preview" id="preview"></p>
+  <p class="hint">Каждое нажатие «Стоп» или «Круг» показывает следующие две цифры в сотых долях. Когда цифры кончатся, секундомер работает как обычный. Пустое поле отключает фокус. «Готово» начинает номер сначала.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

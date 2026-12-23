@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+[hidden] { display: none !important; }
+
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+
+main { flex: 1; min-height: 0; padding-top: env(safe-area-inset-top); }
+.screen { display: none; height: 100%; flex-direction: column; padding: 0 16px; }
+.screen.active { display: flex; }
+h1 { font-size: 34px; padding: 40px 0 8px; }
+
+.time {
+  flex: 0 0 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(23vw, 96px);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.buttons { display: flex; justify-content: space-between; margin-top: -44px; padding-bottom: 12px; }
+.round {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  font-size: 17px;
+  outline: 2px solid var(--bg);
+  background: var(--bg);
+  color: var(--fg);
+}
+.round:active:not(:disabled) { filter: brightness(1.6); }
+.gray  { --bg: #333336; --fg: #fff; }
+.gray:disabled { --bg: #1c1c1e; --fg: #8e8e93; }
+.green { --bg: #0a2a12; --fg: #30d158; }
+.red   { --bg: #330e0c; --fg: #ff453a; }
+.orange { --bg: #332000; --fg: #ff9f0a; }
+
+.laps, .rows { list-style: none; overflow-y: auto; flex: 1; min-height: 0; }
+.laps { border-top: 1px solid #262628; }
+.laps li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #262628;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.laps li.best { color: #30d158; }
+.laps li.worst { color: #ff453a; }
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #262628;
+}
+.big { font-size: 52px; font-weight: 200; font-variant-numeric: tabular-nums; }
+.sub { color: #8e8e93; font-size: 15px; }
+.city { font-size: 26px; }
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: #39393d;
+  position: relative;
+  transition: background .2s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s;
+}
+.switch:checked { background: #30d158; }
+.switch:checked::after { transform: translateX(20px); }
+
+.wheels { flex: 0 0 46%; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 18px; }
+.wheels select { background: #1c1c1e; border: 0; border-radius: 10px; padding: 8px 12px; font-size: 24px; }
+
+nav {
+  display: flex;
+  border-top: 1px solid #1f1f21;
+  background: #0d0d0d;
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+}
+nav button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: #8e8e93;
+}
+nav button.active { color: #ff9f0a; }
+nav svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  background: #1c1c1e;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 16px;
+  overflow-y: auto;
+}
+.sheet-head { display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 17px; }
+.sheet-head button { color: #ff9f0a; }
+.sheet input[type="tel"] {
+  width: 100%;
+  background: #2c2c2e;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 22px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.option { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.preview { margin-top: 20px; font-size: 20px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.hint { margin-top: 16px; color: #8e8e93; font-size: 14px; line-height: 1.45; }

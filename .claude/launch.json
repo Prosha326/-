@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clock",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/Кирилл/AppData/Local/Temp/claude/s/794198379316/scratchpad/serve.js", "D:/Проекты в Gemini/Claude watch/секундомер"],
+      "port": 8765
+    }
+  ]
+}
